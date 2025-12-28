@@ -1,0 +1,66 @@
+{
+  "protocol_name": "Health Insurance Cost Prediction MCP",
+  "version": "1.0",
+  "context": {
+    "description": "This protocol defines the structure for predicting health insurance costs based on user inputs.",
+    "input_features": [
+      {
+        "name": "age",
+        "type": "integer",
+        "description": "Age of the individual."
+      },
+      {
+        "name": "sex",
+        "type": "string",
+        "description": "Sex of the individual (male/female)."
+      },
+      {
+        "name": "bmi",
+        "type": "float",
+        "description": "Body mass index."
+      },
+      {
+        "name": "children",
+        "type": "integer",
+        "description": "Number of children/dependents."
+      },
+      {
+        "name": "smoker",
+        "type": "string",
+        "description": "Whether the individual is a smoker (yes/no)."
+      },
+      {
+        "name": "region",
+        "type": "string",
+        "description": "The individual's residential area in the US (northeast, northwest, southeast, southwest)."
+      }
+    ]
+  },
+  "protocol_steps": {
+    "prediction": {
+      "human_prompt": "Predict the insurance cost based on my details.",
+      "model_response": {
+        "prediction": {
+          "name": "predicted_cost",
+          "type": "float",
+          "description": "The estimated annual health insurance cost in USD."
+        },
+        "explanation": {
+          "name": "explanation",
+          "type": "string",
+          "description": "A brief, AI-generated explanation of the factors influencing the prediction."
+        }
+      }
+    }
+  },
+  "error_handling": {
+    "invalid_input": {
+      "error_code": 400,
+      "message": "Invalid input data. Please check the feature types and values."
+    },
+    "prediction_failure": {
+      "error_code": 500,
+      "message": "The model failed to generate a prediction."
+    }
+  }
+}
